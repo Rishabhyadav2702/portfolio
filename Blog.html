@@ -1,50 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rishabh yadav -Web developer,programmer</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Notes &amp; Learning Log — Rishabh Yadav</title>
+  <meta name="description"
+    content="Development notes and learning updates by Rishabh Yadav on HTML, CSS, JavaScript, React, and AI.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
 </head>
+
 <body>
-    <div class="container">
-        <div class="sidebar sidebarGo">
-        <nav>
-            <ul>
-                <li><a href="/">Home</a></li>
-                <li><a href="/Intro.html">My Intro</a></li>
-                <li><a href="/Services.html">Services</a></li>
-                <li><a href="/blog.html">Blog</a></li>
-                <li><a href="/contact.html">contact me</a></li>
-               
-            </ul>
-        </nav>
+  <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-orb bg-orb-one"></div>
+    <div class="bg-orb bg-orb-two"></div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo" aria-label="Rishabh Yadav — Home">
+        <span class="logo-mark" aria-hidden="true">R.</span>
+        <span class="logo-text">Rishabh Yadav</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" id="menuButton" type="button" popovertarget="site-menu"
+          popovertargetaction="toggle" aria-controls="site-menu" aria-expanded="false">
+          <svg class="menu-icon menu-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="menu-icon menu-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+          <span class="menu-label">Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="Intro.html">About</a></li>
+          <li><a href="index.html#skills">Skills</a></li>
+          <li><a href="index.html#projects">Projects</a></li>
+          <li><a href="Blog.html" aria-current="page">Notes</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-sm btn-primary">Main Portfolio</a>
+      </div>
     </div>
-    <div class="main">
-        <div class="hamburger">
-            <img class="ham" src="ham.png" alt="" width="23">
-            <img class="cross" src="cross.png2.png" alt="" width="23">
+  </header>
+
+  <main id="main-content">
+    <section class="section" tabindex="-1">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Learning Journal</p>
+          <h1 id="main-heading" class="section-title" tabindex="-1">Notes &amp; Reflections</h1>
+          <p class="section-subtitle">
+            Placeholder articles ready for future write-ups as I build and learn.
+          </p>
         </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="card-index">Note 01</span>
+            <h2>Building Responsive Layouts with Modern CSS</h2>
+            <p>Notes on CSS Grid, Flexbox, custom properties, and keeping websites clean across devices.</p>
+          </article>
+          <article class="service-card">
+            <span class="card-index">Note 02</span>
+            <h2>Learning Vanilla JavaScript Fundamentals</h2>
+            <p>Understanding DOM events, clean state updates, and accessible interactive UI patterns.</p>
+          </article>
+          <article class="service-card">
+            <span class="card-index">Note 03</span>
+            <h2>Starting My Journey into React &amp; Full-Stack</h2>
+            <p>Exploring component architecture and connecting frontend interfaces with backend APIs.</p>
+          </article>
         </div>
-        <div class="blogContainer">
-            <h1>Blogs by Rishabh- the legend</h1>
-            <div class="blogItem">
-                <h2>Learn javascript- in fun way!</h2>
-                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Unde temporibus, aliquid impedit maxime sint iste eius totam ut quasi quod omnis quae perspiciatis eligendi nesciunt. Repellat reprehenderit enim quos similique?</p>
-                <button class="btn btn-sm">Read more</button>
-            </div>
-            <div class="blogItem">
-                <h2>Learn javascript- in fun way!</h2>
-                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Unde temporibus, aliquid impedit maxime sint iste eius totam ut quasi quod omnis quae perspiciatis eligendi nesciunt. Repellat reprehenderit enim quos similique?</p>
-                <button class="btn btn-sm">Read more</button>
-            </div>
-            <div class="blogItem">
-                <h2>Learn javascript- in fun way!</h2>
-                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Unde temporibus, aliquid impedit maxime sint iste eius totam ut quasi quod omnis quae perspiciatis eligendi nesciunt. Repellat reprehenderit enim quos similique?</p>
-                <button class="btn btn-sm">Read more</button>
-            </div>
-        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="site-logo">
+          <span class="logo-mark" aria-hidden="true">R.</span>
+          <span class="logo-text">Rishabh Yadav</span>
+        </a>
+        <p class="footer-tagline">Made with <span aria-label="love">❤️</span> in Prayagraj, India</p>
+      </div>
+      <p class="footer-copy">&copy; <span id="currentYear">2026</span> Rishabh Yadav. All rights reserved.</p>
     </div>
-    <script src="script.js"></script>
+  </footer>
 </body>
+
 </html>

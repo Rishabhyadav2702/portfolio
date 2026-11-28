@@ -1,199 +1,867 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
 
-    <meta name="description"
-        content="Rishabh Yadav — aspiring web developer from Prayagraj, India. Explore my skills, projects and portfolio.">
+  <title>Rishabh Yadav — Full Stack Developer | AI Enthusiast | Student</title>
+  <meta name="description"
+    content="Portfolio of Rishabh Yadav — Computer Science student from Prayagraj, India, building responsive web applications with HTML, CSS, JavaScript, and React.">
 
-    <title>Rishabh Yadav | Web Developer</title>
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rishabh Yadav — Full Stack Developer &amp; AI Enthusiast">
+  <meta property="og:description"
+    content="Computer Science student from Prayagraj, India building modern web experiences and exploring full-stack &amp; AI development.">
 
-    <link rel="stylesheet" href="styles.css">
+  <!-- Fonts: preconnect + stylesheet (avoid @import inside CSS) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
 </head>
 
 <body>
+  <!-- Skip Link for Keyboard Users -->
+  <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
 
-    <div class="container">
+  <!-- Ambient Background Layers -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-orb bg-orb-one"></div>
+    <div class="bg-orb bg-orb-two"></div>
+  </div>
 
-        <!-- Sidebar Navigation -->
-        <aside class="sidebar" id="sidebar">
+  <!-- Sticky Responsive Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#home" class="site-logo" aria-label="Rishabh Yadav — Home">
+        <span class="logo-mark" aria-hidden="true">R.</span>
+        <span class="logo-text">Rishabh Yadav</span>
+      </a>
 
-            <a href="index.html" class="brand">
-                R<span class="accent-dot">.</span>
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          id="menuButton"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+          aria-expanded="false"
+        >
+          <svg class="menu-icon menu-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="menu-icon menu-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+          <span class="menu-label">Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#home" aria-current="true">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://github.com/Rishabhyadav2702" class="header-icon-link" target="_blank"
+          rel="noopener noreferrer" aria-label="Rishabh Yadav on GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+          </svg>
+        </a>
+        <a href="#contact" class="btn btn-sm btn-primary">Let's Connect</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="section hero-section" tabindex="-1">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Building projects &amp; learning every day</span>
+          </div>
+
+          <h1 id="main-heading" class="hero-title" tabindex="-1">
+            Hey, I'm <span class="gradient-text">Rishabh Yadav</span>
+            <span class="wave-emoji" aria-hidden="true">👋</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Full Stack Developer <span class="divider-pipe" aria-hidden="true">|</span>
+            AI Enthusiast <span class="divider-pipe" aria-hidden="true">|</span>
+            Student
+          </p>
+
+          <p class="hero-description">
+            I'm a Computer Science student from Prayagraj, India, passionate about web development
+            and creating useful, responsive digital experiences. Currently sharpening my frontend
+            craft and building toward full-stack and AI-driven projects.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span>View My Projects</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
             </a>
+            <a href="#contact" class="btn btn-secondary">
+              <span>Contact Me</span>
+            </a>
+            <a href="cv.txt" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">
+              <span>View CV</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"></path>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          </div>
 
-            <nav>
-                <ul>
-                    <li><a class="active" href="index.html">Home</a></li>
-                    <li><a href="Intro.html">My Intro</a></li>
-                    <li><a href="Services.html">Services</a></li>
-                    <li><a href="blog.html">Blog</a></li>
-                    <li><a href="contact.html">Contact Me</a></li>
-                </ul>
-            </nav>
+          <div class="hero-socials">
+            <span class="socials-label">Connect</span>
+            <ul class="social-links">
+              <li>
+                <a href="https://github.com/Rishabhyadav2702" target="_blank" rel="noopener noreferrer"
+                  aria-label="GitHub profile">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+              </li>
+              <!-- Placeholder: Replace href with your LinkedIn profile URL -->
+              <li>
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"
+                  aria-label="LinkedIn profile (update with your LinkedIn URL)">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                  </svg>
+                  <span>LinkedIn</span>
+                </a>
+              </li>
+              <!-- Placeholder: Replace href with your Instagram profile URL -->
+              <li>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"
+                  aria-label="Instagram profile (update with your Instagram URL)">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                  <span>Instagram</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
 
-            <div class="sidebar-footer">
-                <span class="status-dot"></span>
-                Available for learning & projects
+        <div class="hero-visual">
+          <div class="portrait-frame">
+            <div class="portrait-glow" aria-hidden="true"></div>
+            <div class="portrait-card">
+              <img
+                src="WhatsApp%20Image%202025-11-06%20at%2020.54.27.jpeg"
+                alt="Rishabh Yadav, Computer Science student and aspiring full-stack developer"
+                width="1280"
+                height="1040"
+                fetchpriority="high"
+                loading="eager"
+                class="portrait-img"
+              >
+              <div class="portrait-overlay-chip">
+                <span class="chip-dot" aria-hidden="true"></span>
+                <span>Prayagraj, India</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="terminal-card" aria-label="Developer profile summary in code">
+            <div class="terminal-bar">
+              <div class="terminal-dots" aria-hidden="true">
+                <span class="tdot red"></span>
+                <span class="tdot yellow"></span>
+                <span class="tdot green"></span>
+              </div>
+              <span class="tname">rishabh.js</span>
+            </div>
+            <div class="terminal-body">
+              <pre><code><span class="code-purple">const</span> developer = {
+  name: <span class="code-green">"Rishabh Yadav"</span>,
+  location: <span class="code-green">"Prayagraj, India"</span>,
+  role: <span class="code-green">"CS Student"</span>,
+  learning: [<span class="code-green">"HTML"</span>, <span class="code-green">"CSS"</span>, <span class="code-green">"JavaScript"</span>, <span class="code-green">"React"</span>],
+  goal: <span class="code-green">"Full-Stack Developer"</span>
+};</code></pre>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT SECTION ==================== -->
+    <section id="about" class="section" tabindex="-1">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">01 / About Me</p>
+          <h2 class="section-title">Turning curiosity into clean, purposeful code.</h2>
+        </div>
+
+        <div class="about-grid reveal">
+          <div class="about-story">
+            <p class="lead-text">
+              I'm <strong>Rishabh Yadav</strong>, a Computer Science student based in
+              <strong>Prayagraj, India</strong>, focused on building fast, accessible, and thoughtfully
+              designed web interfaces.
+            </p>
+            <p>
+              Right now, I'm deepening my foundation in <strong>HTML, CSS, and Vanilla JavaScript</strong>
+              while learning <strong>React</strong> and exploring how modern full-stack architectures and
+              AI tools come together to solve real-world problems.
+            </p>
+            <p>
+              I learn best by shipping real projects—breaking down ideas into clean components, refining
+              responsive layouts across devices, and writing maintainable code that feels great to use.
+              My goal is to grow into a versatile <strong>Full-Stack Developer</strong> who bridges
+              strong engineering with sharp visual design.
+            </p>
+          </div>
+
+          <div class="about-cards">
+            <article class="info-card">
+              <span class="card-index">01</span>
+              <h3>Who I Am</h3>
+              <p>Computer Science student from Prayagraj, India with an eye for clean interfaces and problem-solving.</p>
+            </article>
+
+            <article class="info-card">
+              <span class="card-index">02</span>
+              <h3>What I'm Learning</h3>
+              <p>Modern HTML &amp; CSS, Vanilla JavaScript, React fundamentals, and full-stack development workflows.</p>
+            </article>
+
+            <article class="info-card">
+              <span class="card-index">03</span>
+              <h3>Core Interests</h3>
+              <p>Frontend engineering, full-stack web apps, UI/UX polish, and practical AI-assisted applications.</p>
+            </article>
+
+            <article class="info-card">
+              <span class="card-index">04</span>
+              <h3>Career Goal</h3>
+              <p>Becoming a Full-Stack Developer contributing to impactful software and real-world digital products.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SKILLS SECTION ==================== -->
+    <section id="skills" class="section" tabindex="-1">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">02 / Skills &amp; Stack</p>
+          <h2 class="section-title">Technologies I work with &amp; actively learn.</h2>
+          <p class="section-subtitle">
+            Focused on strong web fundamentals today while expanding step-by-step into full-stack systems.
+          </p>
+        </div>
+
+        <div class="skills-grid reveal">
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </span>
+              <h3>Frontend Development</h3>
+            </div>
+            <p class="skill-card-desc">Structuring semantic markup, responsive layouts, and interactive UI components.</p>
+            <ul class="skill-tags">
+              <li class="tag">HTML5</li>
+              <li class="tag">CSS3</li>
+              <li class="tag">Responsive Design</li>
+              <li class="tag tag-learning">React <span>Learning</span></li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                  <path d="M2 17l10 5 10-5"></path>
+                  <path d="M2 12l10 5 10-5"></path>
+                </svg>
+              </span>
+              <h3>Programming Languages</h3>
+            </div>
+            <p class="skill-card-desc">Core web languages used across my projects and daily practice.</p>
+            <ul class="skill-tags">
+              <li class="tag">JavaScript (ES6+)</li>
+              <li class="tag">HTML / CSS</li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                </svg>
+              </span>
+              <h3>Backend &amp; Databases</h3>
+            </div>
+            <p class="skill-card-desc">Next milestones on my Full-Stack Developer learning roadmap.</p>
+            <ul class="skill-tags">
+              <li class="tag tag-learning">Full-Stack Architecture <span>Goal</span></li>
+              <li class="tag tag-learning">APIs &amp; Server Logic <span>Exploring</span></li>
+              <li class="tag tag-learning">Database Fundamentals <span>Next Up</span></li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path
+                    d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.74 0-1.25.4-1.51 1Z">
+                  </path>
+                </svg>
+              </span>
+              <h3>Tools &amp; Technologies</h3>
+            </div>
+            <p class="skill-card-desc">Version control, debugging, and accessibility-minded workflows.</p>
+            <ul class="skill-tags">
+              <li class="tag">Git</li>
+              <li class="tag">GitHub</li>
+              <li class="tag">Browser DevTools</li>
+              <li class="tag">Web Accessibility</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROJECTS SECTION ==================== -->
+    <section id="projects" class="section" tabindex="-1">
+      <div class="container">
+        <div class="section-header projects-header reveal">
+          <div>
+            <p class="section-eyebrow">03 / Selected Work</p>
+            <h2 class="section-title">Projects &amp; Builds</h2>
+            <p class="section-subtitle">
+              Real projects I've shipped along with upcoming template slots ready as I build more.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-filter="frontend" aria-pressed="false">Frontend</button>
+            <button type="button" class="filter-btn" data-filter="javascript" aria-pressed="false">JavaScript</button>
+            <button type="button" class="filter-btn" data-filter="upcoming" aria-pressed="false">Upcoming</button>
+          </div>
+        </div>
+
+        <div class="projects-grid reveal" id="projectsGrid">
+          <!-- Project 1: Real Existing Portfolio Project -->
+          <article class="project-card" data-category="frontend javascript">
+            <div class="project-preview">
+              <svg viewBox="0 0 400 220" width="400" height="220" class="project-svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="projGrad1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28" />
+                    <stop offset="100%" stop-color="#34d399" stop-opacity="0.16" />
+                  </linearGradient>
+                </defs>
+                <rect width="400" height="220" fill="#0b1018" />
+                <rect x="20" y="18" width="360" height="184" rx="12" fill="url(#projGrad1)" stroke="rgba(255,255,255,0.14)" />
+                <circle cx="38" cy="35" r="4" fill="#34d399" />
+                <circle cx="52" cy="35" r="4" fill="#38bdf8" opacity="0.7" />
+                <rect x="66" y="30" width="90" height="10" rx="5" fill="#38bdf8" opacity="0.85" />
+                <rect x="34" y="62" width="185" height="18" rx="4" fill="#f1f5f9" opacity="0.9" />
+                <rect x="34" y="88" width="145" height="10" rx="4" fill="#94a3b8" opacity="0.55" />
+                <rect x="34" y="106" width="165" height="10" rx="4" fill="#94a3b8" opacity="0.35" />
+                <rect x="34" y="134" width="84" height="26" rx="6" fill="#38bdf8" />
+                <rect x="128" y="134" width="76" height="26" rx="6" fill="none" stroke="rgba(241,245,249,0.35)" />
+                <rect x="252" y="58" width="110" height="118" rx="10" fill="#0f172a" stroke="rgba(56,189,248,0.45)" />
+                <circle cx="307" cy="100" r="24" fill="rgba(52,211,153,0.22)" stroke="#34d399" stroke-width="1.5" />
+                <rect x="274" y="140" width="66" height="8" rx="4" fill="#e2e8f0" opacity="0.7" />
+              </svg>
+              <span class="project-badge badge-live">Featured</span>
             </div>
 
-        </aside>
+            <div class="project-body">
+              <h3>Developer Portfolio Website</h3>
+              <p>
+                My personal portfolio built with pure HTML5, modern CSS Grid/Flexbox, and modular
+                Vanilla JavaScript featuring dark theme architecture, scrollspy navigation, and full responsiveness.
+              </p>
+              <ul class="project-stack">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>Vanilla JS</li>
+                <li>Accessibility</li>
+              </ul>
+            </div>
 
-        <!-- Mobile overlay -->
-        <div class="overlay" id="overlay"></div>
+            <div class="project-actions">
+              <a href="https://github.com/Rishabhyadav2702/portfolio" class="project-link"
+                target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                </svg>
+                <span>Source Code</span>
+              </a>
+              <a href="#home" class="project-link project-link-accent">
+                <span>Live View</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7"></path>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </article>
 
-        <!-- Main Content -->
-        <main class="main">
+          <!-- Project 2: Sensible Placeholder Slot (Replace with your next JS project) -->
+          <article class="project-card" data-category="frontend javascript upcoming">
+            <div class="project-preview">
+              <svg viewBox="0 0 400 220" width="400" height="220" class="project-svg" aria-hidden="true">
+                <rect width="400" height="220" fill="#0b1018" />
+                <rect x="28" y="24" width="344" height="172" rx="12" fill="#101826" stroke="rgba(255,255,255,0.12)" />
+                <rect x="46" y="44" width="120" height="12" rx="6" fill="#34d399" opacity="0.85" />
+                <rect x="46" y="74" width="308" height="30" rx="8" fill="rgba(255,255,255,0.05)" stroke="rgba(52,211,153,0.3)" />
+                <circle cx="64" cy="89" r="6" fill="#34d399" />
+                <rect x="82" y="84" width="150" height="10" rx="4" fill="#e2e8f0" opacity="0.7" />
+                <rect x="46" y="114" width="308" height="30" rx="8" fill="rgba(255,255,255,0.04)" />
+                <circle cx="64" cy="129" r="6" fill="none" stroke="#64748b" stroke-width="2" />
+                <rect x="82" y="124" width="180" height="10" rx="4" fill="#94a3b8" opacity="0.5" />
+                <rect x="46" y="154" width="308" height="26" rx="8" fill="rgba(56,189,248,0.12)" />
+              </svg>
+              <span class="project-badge badge-placeholder">Upcoming Build</span>
+            </div>
 
-            <button class="hamburger" id="menuToggle"
-                aria-label="Open navigation menu"
-                aria-controls="sidebar"
-                aria-expanded="false">
+            <div class="project-body">
+              <h3>Student Task &amp; Focus Planner</h3>
+              <p>
+                Placeholder project slot: a lightweight study planner for managing daily coding goals,
+                filtering tasks, and persisting progress cleanly in the browser.
+              </p>
+              <ul class="project-stack">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+              </ul>
+            </div>
 
-                <span></span>
-                <span></span>
-                <span></span>
+            <div class="project-actions">
+              <a href="https://github.com/Rishabhyadav2702" class="project-link"
+                target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                </svg>
+                <span>GitHub Profile</span>
+              </a>
+              <button type="button" class="project-link project-link-accent project-modal-trigger"
+                data-project-title="Student Task &amp; Focus Planner"
+                data-project-status="Placeholder · Upcoming Build"
+                data-project-desc="Planned Vanilla JavaScript productivity app designed to track study sprints, project milestones, and local storage persistence. Replace this slot with your repository and live deployment link once shipped."
+                data-project-stack="HTML5, CSS3, Vanilla JavaScript">
+                <span>Details</span>
+              </button>
+            </div>
+          </article>
 
+          <!-- Project 3: Sensible Placeholder Slot (Replace with React / AI project) -->
+          <article class="project-card" data-category="frontend upcoming">
+            <div class="project-preview">
+              <svg viewBox="0 0 400 220" width="400" height="220" class="project-svg" aria-hidden="true">
+                <rect width="400" height="220" fill="#0b1018" />
+                <rect x="28" y="24" width="344" height="172" rx="12" fill="#101826" stroke="rgba(255,255,255,0.12)" />
+                <rect x="46" y="44" width="94" height="132" rx="8" fill="rgba(129,140,248,0.12)" stroke="rgba(129,140,248,0.3)" />
+                <rect x="58" y="60" width="70" height="8" rx="4" fill="#818cf8" opacity="0.85" />
+                <rect x="58" y="80" width="56" height="8" rx="4" fill="#94a3b8" opacity="0.4" />
+                <rect x="58" y="98" width="64" height="8" rx="4" fill="#94a3b8" opacity="0.4" />
+                <rect x="156" y="44" width="198" height="88" rx="8" fill="rgba(56,189,248,0.08)" stroke="rgba(56,189,248,0.28)" />
+                <rect x="172" y="62" width="130" height="10" rx="4" fill="#e2e8f0" opacity="0.8" />
+                <rect x="172" y="82" width="160" height="8" rx="4" fill="#94a3b8" opacity="0.5" />
+                <rect x="172" y="98" width="110" height="8" rx="4" fill="#94a3b8" opacity="0.4" />
+                <rect x="156" y="144" width="198" height="32" rx="8" fill="rgba(255,255,255,0.05)" />
+                <circle cx="334" cy="160" r="8" fill="#38bdf8" />
+              </svg>
+              <span class="project-badge badge-placeholder">Learning Concept</span>
+            </div>
+
+            <div class="project-body">
+              <h3>React &amp; AI Study Companion</h3>
+              <p>
+                Placeholder project slot: exploring component-driven UI patterns in React paired
+                with AI-assisted summarization and clean responsive interfaces.
+              </p>
+              <ul class="project-stack">
+                <li>React (Learning)</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+              </ul>
+            </div>
+
+            <div class="project-actions">
+              <a href="https://github.com/Rishabhyadav2702" class="project-link"
+                target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                </svg>
+                <span>GitHub Profile</span>
+              </a>
+              <button type="button" class="project-link project-link-accent project-modal-trigger"
+                data-project-title="React &amp; AI Study Companion"
+                data-project-status="Placeholder · Learning Concept"
+                data-project-desc="Planned project while learning React to explore interactive study workflows and AI-assisted note organization. Swap in your live repository and deployed URL as soon as it's ready."
+                data-project-stack="React (Learning), CSS3, JavaScript">
+                <span>Details</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SERVICES SECTION ==================== -->
+    <section id="services" class="section" tabindex="-1">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">04 / What I Can Work On</p>
+          <h2 class="section-title">How I Can Help &amp; Collaborate</h2>
+          <p class="section-subtitle">
+            As a Computer Science student and developer, I love collaborating on practical web builds,
+            student hackathons, and clean frontend work.
+          </p>
+        </div>
+
+        <div class="services-grid reveal">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <h3>Responsive Website Development</h3>
+            <p>
+              Clean personal websites, portfolios, and landing pages that adapt smoothly across desktop,
+              tablet, and mobile viewports.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+            </div>
+            <h3>Frontend Development</h3>
+            <p>
+              Semantic HTML, modern CSS layouts, and lightweight Vanilla JavaScript interactions built
+              without unnecessary bloat.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                <path d="M2 2l7.586 7.586"></path>
+                <circle cx="11" cy="11" r="2"></circle>
+              </svg>
+            </div>
+            <h3>UI Implementation</h3>
+            <p>
+              Translating wireframes or design concepts into accessible, structured interfaces with strong
+              typography and visual hierarchy.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 17l6-6-6-6"></path>
+                <line x1="12" y1="19" x2="20" y2="19"></line>
+              </svg>
+            </div>
+            <h3>Full-Stack Web Apps</h3>
+            <p>
+              Collaborating on student projects, React prototypes, and full-stack learning builds while
+              growing end-to-end engineering skills.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="contact" class="section" tabindex="-1">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">05 / Contact</p>
+          <h2 class="section-title">Let's Connect &amp; Build Together</h2>
+          <p class="section-subtitle">
+            Have an idea, student project collaboration, or just want to say hello? Feel free to reach out.
+          </p>
+        </div>
+
+        <div class="contact-grid reveal">
+          <div class="contact-cards">
+            <!-- Placeholder Email: Replace rishabh.yadav@example.com with your real email -->
+            <div class="contact-card">
+              <div class="contact-card-info">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </span>
+                <div>
+                  <h3>Email</h3>
+                  <a href="mailto:rishabh.yadav@example.com" class="contact-value" id="emailAddress">
+                    rishabh.yadav@example.com
+                  </a>
+                </div>
+              </div>
+              <button type="button" class="btn-copy" id="copyEmailBtn" data-copy="rishabh.yadav@example.com">
+                Copy
+              </button>
+            </div>
+
+            <a href="https://github.com/Rishabhyadav2702" class="contact-card contact-card-link"
+              target="_blank" rel="noopener noreferrer">
+              <div class="contact-card-info">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>GitHub</h3>
+                  <span class="contact-value">@Rishabhyadav2702</span>
+                </div>
+              </div>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <!-- Placeholder LinkedIn: Replace href with your real LinkedIn URL -->
+            <a href="https://www.linkedin.com/" class="contact-card contact-card-link"
+              target="_blank" rel="noopener noreferrer">
+              <div class="contact-card-info">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>LinkedIn</h3>
+                  <span class="contact-value">Add LinkedIn URL</span>
+                </div>
+              </div>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <!-- Placeholder Instagram: Replace href with your real Instagram URL -->
+            <a href="https://www.instagram.com/" class="contact-card contact-card-link"
+              target="_blank" rel="noopener noreferrer">
+              <div class="contact-card-info">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                </span>
+                <div>
+                  <h3>Instagram</h3>
+                  <span class="contact-value">Add Instagram handle</span>
+                </div>
+              </div>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <form class="contact-form" id="contactForm" aria-labelledby="formHeading" novalidate>
+            <h3 id="formHeading" class="form-heading">Send a Message</h3>
+
+            <div class="field">
+              <label for="contact-name">Full Name <span aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="contact-name"
+                name="name"
+                autocomplete="name"
+                required
+                minlength="2"
+                data-error="name-error"
+                placeholder="Your name"
+              >
+              <div id="name-error" class="error-msg">
+                <span role="img" aria-label="Error">!</span> Please enter your name (at least 2 characters).
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="contact-email">Email Address <span aria-hidden="true">*</span></label>
+              <span id="email-hint" class="field-hint">Format: you@example.com</span>
+              <input
+                type="email"
+                id="contact-email"
+                name="email"
+                autocomplete="email"
+                inputmode="email"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                required
+                aria-describedby="email-hint"
+                data-error="email-error"
+                placeholder="you@example.com"
+              >
+              <div id="email-error" class="error-msg">
+                <span role="img" aria-label="Error">!</span> Enter a valid email address in the format you@example.com.
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="contact-message">Message <span aria-hidden="true">*</span></label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="4"
+                required
+                minlength="10"
+                data-error="message-error"
+                placeholder="Tell me about your project, question, or collaboration idea..."
+              ></textarea>
+              <div id="message-error" class="error-msg">
+                <span role="img" aria-label="Error">!</span> Please write at least 10 characters so I know how to help.
+              </div>
+            </div>
+
+            <div class="field-checkbox">
+              <input type="checkbox" id="contact-collab" name="collab">
+              <label for="contact-collab">I'd like to collaborate on a web project</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-submit">
+              <span>Send Message</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
             </button>
 
-            <section class="infocontainer">
+            <div id="formStatus" class="form-status" role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
 
-                <!-- Introduction -->
-                <div class="devinfo">
-
-                    <p class="eyebrow">
-                        <span class="status-dot"></span>
-                        ASPIRING WEB DEVELOPER
-                    </p>
-
-                    <p class="hello">Hi, I'm</p>
-
-                    <h1 class="name">
-                        Rishabh<span class="accent-dot">.</span>
-                    </h1>
-
-                    <h2 class="about">
-                        I build things for the web.
-                    </h2>
-
-                    <p class="moreabout">
-                        I'm a Computer Science student from Prayagraj,
-                        passionate about web development and creating
-                        useful digital experiences. Currently learning,
-                        building projects, and improving my skills.
-                    </p>
-
-                    <div class="buttons">
-
-                        <a href="contact.html" class="btn btn-primary">
-                            Let's Connect <span>↗</span>
-                        </a>
-
-                        <a href="cv.txt" class="btn btn-ghost"
-                            target="_blank" rel="noopener">
-                            View My CV
-                        </a>
-
-                    </div>
-
-                    <div class="social-note">
-                        <span>01</span>
-                        Student
-                        <span class="separator">/</span>
-                        Web Development
-                        <span class="separator">/</span>
-                        Always Learning
-                    </div>
-
-                </div>
-
-                <!-- Developer Terminal -->
-                <div class="terminal-card">
-
-                    <div class="terminal-bar">
-                        <span class="tdot red"></span>
-                        <span class="tdot yellow"></span>
-                        <span class="tdot green"></span>
-
-                        <span class="tname">rishabh.js</span>
-                    </div>
-
-                    <div class="terminal-body">
-
-                        <p>
-                            <span class="code-purple">const</span>
-                            developer = {
-                        </p>
-
-                        <div class="code-indent">
-                            <p>
-                                name:
-                                <span class="code-green">
-                                    "Rishabh Yadav"
-                                </span>,
-                            </p>
-
-                            <p>
-                                location:
-                                <span class="code-green">
-                                    "Prayagraj, India"
-                                </span>,
-                            </p>
-
-                            <p>
-                                role:
-                                <span class="code-green">
-                                    "CS Student"
-                                </span>,
-                            </p>
-
-                            <p>
-                                learning:
-                                <span class="code-green">
-                                    ["HTML", "CSS", "JavaScript", "React"]
-                                </span>,
-                            </p>
-
-                            <p>
-                                goal:
-                                <span class="code-green">
-                                    "Full-Stack Developer"
-                                </span>
-                            </p>
-                        </div>
-
-                        <p>}</p>
-
-                        <div class="terminal-divider"></div>
-
-                        <p>
-                            <span class="code-muted">// The journey continues...</span>
-                        </p>
-
-                        <p class="terminal-success">
-                            <span class="status-dot"></span>
-                            Ready to build something great.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-            <footer class="page-footer">
-                <p>Designed & built by Rishabh Yadav</p>
-                <p>© 2026 · Keep learning. Keep building.</p>
-            </footer>
-
-        </main>
-
+  <!-- Project Details Native Modal Dialog -->
+  <dialog id="projectDialog" class="project-dialog" aria-labelledby="dialogTitle" closedby="any">
+    <div class="dialog-header">
+      <div>
+        <span class="project-badge badge-placeholder" id="dialogStatus"></span>
+        <h3 id="dialogTitle"></h3>
+      </div>
+      <button type="button" class="dialog-close" id="dialogCloseBtn" aria-label="Close project details">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
     </div>
+    <p id="dialogDesc" class="dialog-desc"></p>
+    <p id="dialogStack" class="dialog-stack"></p>
+    <form method="dialog" class="dialog-footer">
+      <a href="https://github.com/Rishabhyadav2702" class="btn btn-secondary" target="_blank"
+        rel="noopener noreferrer">View GitHub</a>
+      <button type="submit" class="btn btn-primary">Close</button>
+    </form>
+  </dialog>
 
-    <script src="script.js"></script>
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="site-logo">
+          <span class="logo-mark" aria-hidden="true">R.</span>
+          <span class="logo-text">Rishabh Yadav</span>
+        </a>
+        <p class="footer-tagline">Made with <span aria-label="love">❤️</span> in Prayagraj, India</p>
+      </div>
 
+      <ul class="footer-socials" aria-label="Social media">
+        <li><a href="https://github.com/Rishabhyadav2702" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="mailto:rishabh.yadav@example.com">Email</a></li>
+      </ul>
+
+      <p class="footer-copy">
+        &copy; <span id="currentYear">2026</span> Rishabh Yadav. All rights reserved.
+      </p>
+    </div>
+  </footer>
 </body>
+
 </html>

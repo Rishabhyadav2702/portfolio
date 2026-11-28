@@ -1,48 +1,115 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rishabh yadav -Web developer,programmer</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Services — Rishabh Yadav | Web Developer</title>
+  <meta name="description"
+    content="Web development areas Rishabh Yadav can collaborate on: responsive websites, frontend UI, and student full-stack projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
 </head>
+
 <body>
-    <div class="container">
-        <div class="sidebar sidebarGo">
-        <nav>
-            <ul>
-                <li><a href="/">Home</a></li>
-                <li><a href="/Intro.html">My Intro</a></li>
-                <li><a href="/Services.html">Services</a></li>
-                <li><a href="/blog.html">Blog</a></li>
-                <li><a href="/contact.html">contact me</a></li>
-               
-            </ul>
-        </nav>
+  <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-orb bg-orb-one"></div>
+    <div class="bg-orb bg-orb-two"></div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo" aria-label="Rishabh Yadav — Home">
+        <span class="logo-mark" aria-hidden="true">R.</span>
+        <span class="logo-text">Rishabh Yadav</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" id="menuButton" type="button" popovertarget="site-menu"
+          popovertargetaction="toggle" aria-controls="site-menu" aria-expanded="false">
+          <svg class="menu-icon menu-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="menu-icon menu-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+          <span class="menu-label">Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="Intro.html">About</a></li>
+          <li><a href="index.html#skills">Skills</a></li>
+          <li><a href="index.html#projects">Projects</a></li>
+          <li><a href="Services.html" aria-current="page">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-sm btn-primary">Main Portfolio</a>
+      </div>
     </div>
-    <div class="main">
-        <div class="hamburger">
-            <img class="ham" src="ham.png" alt="" width="23">
-            <img class="cross" src="cross.png2.png" alt="" width="23">
+  </header>
+
+  <main id="main-content">
+    <section class="section" tabindex="-1">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">What I Work On</p>
+          <h1 id="main-heading" class="section-title" tabindex="-1">Development Focus &amp; Collaboration</h1>
+          <p class="section-subtitle">
+            Areas where I build, learn, and collaborate on web projects.
+          </p>
         </div>
-        <div class="infocontainer">
-            <div class="devinfo">
-                <div class="Hello"> Hi I am  </div>
-                <div class="name"> Rishabh </div>
-                <div class="about">developer,Entrepreneur, </div>
-                <div class="moreabout">Hi I am a developer. I live in Prayagraj.
-                     </div>
-                <div class="buttons">
-                    <button>Downlode Cv</button> 
-                    <button>contact Me</button> 
-                    
-                </div>
-            </div>
-            <div class="devpic"><img src="WhatsApp Image 2025-11-06 at 20.54.27.jpeg" alt="Rishabh Yadav">
-            </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <h3>Responsive Website Development</h3>
+            <p>Mobile-first personal portfolios, landing pages, and clean multi-device layouts.</p>
+          </article>
+          <article class="service-card">
+            <h3>Frontend Development</h3>
+            <p>Semantic HTML5, modern CSS Grid/Flexbox, and Vanilla JavaScript interactivity.</p>
+          </article>
+          <article class="service-card">
+            <h3>UI Implementation</h3>
+            <p>Turning visual ideas into accessible, well-structured interfaces with strong typography.</p>
+          </article>
+          <article class="service-card">
+            <h3>Full-Stack Web Apps</h3>
+            <p>Collaborating on student builds, hackathons, and React-based learning projects.</p>
+          </article>
         </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="site-logo">
+          <span class="logo-mark" aria-hidden="true">R.</span>
+          <span class="logo-text">Rishabh Yadav</span>
+        </a>
+        <p class="footer-tagline">Made with <span aria-label="love">❤️</span> in Prayagraj, India</p>
+      </div>
+      <p class="footer-copy">&copy; <span id="currentYear">2026</span> Rishabh Yadav. All rights reserved.</p>
     </div>
-    <script src="script.js"></script>
+  </footer>
 </body>
 
 </html>
