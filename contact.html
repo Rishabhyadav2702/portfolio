@@ -4,25 +4,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark">
-  <title>Contact — Rishabh Yadav | Web Developer</title>
-  <meta name="description" content="Get in touch with Rishabh Yadav for collaborations, web projects, or connecting online.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
+    } catch {}
+  </script>
+  <title>Contact — Rishabh Yadav | Aspiring Full-Stack Developer</title>
+  <meta name="description"
+    content="Contact Rishabh Yadav for project collaborations, hackathons, and developer networking.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script defer src="script.js"></script>
 </head>
 
 <body>
   <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
-
-  <div class="bg-ambient" aria-hidden="true">
-    <div class="bg-grid"></div>
-    <div class="bg-orb bg-orb-one"></div>
-    <div class="bg-orb bg-orb-two"></div>
-  </div>
+  <div class="paper-backdrop" aria-hidden="true"></div>
 
   <header class="site-header" id="siteHeader">
     <div class="header-inner">
@@ -34,18 +36,18 @@
       <nav class="site-nav" aria-label="Primary">
         <button class="menu-button" id="menuButton" type="button" popovertarget="site-menu"
           popovertargetaction="toggle" aria-controls="site-menu" aria-expanded="false">
-          <svg class="menu-icon menu-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          <svg class="menu-icon menu-icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="4" y1="7" x2="20" y2="7"></line>
             <line x1="4" y1="12" x2="20" y2="12"></line>
             <line x1="4" y1="17" x2="20" y2="17"></line>
           </svg>
-          <svg class="menu-icon menu-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          <svg class="menu-icon menu-icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="6" y1="6" x2="18" y2="18"></line>
             <line x1="18" y1="6" x2="6" y2="18"></line>
           </svg>
-          <span class="menu-label">Menu</span>
+          <span>Menu</span>
         </button>
 
         <ul id="site-menu" class="site-menu" popover="auto">
@@ -53,13 +55,40 @@
           <li><a href="Intro.html">About</a></li>
           <li><a href="index.html#skills">Skills</a></li>
           <li><a href="index.html#projects">Projects</a></li>
-          <li><a href="Services.html">Services</a></li>
+          <li><a href="index.html#journey">Journey</a></li>
           <li><a href="contact.html" aria-current="page">Contact</a></li>
         </ul>
       </nav>
 
-      <div class="header-actions">
-        <a href="index.html" class="btn btn-sm btn-primary">Main Portfolio</a>
+      <div class="header-controls">
+        <button type="button" class="theme-toggle" id="themeToggle">
+          <span class="theme-option if-light">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span class="visually-hidden">Switch to dark theme</span>
+          </span>
+          <span class="theme-option if-dark">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <span class="visually-hidden">Switch to light theme</span>
+          </span>
+        </button>
+
+        <div class="header-actions">
+          <a href="index.html" class="btn btn-sm btn-primary">Main Portfolio</a>
+        </div>
       </div>
     </div>
   </header>
@@ -68,41 +97,41 @@
     <section class="section" tabindex="-1">
       <div class="container">
         <div class="section-header">
-          <p class="section-eyebrow">Get In Touch</p>
-          <h1 id="main-heading" class="section-title" tabindex="-1">Let's Connect &amp; Build Together</h1>
+          <p class="section-eyebrow">Contact</p>
+          <h1 id="main-heading" class="section-title" tabindex="-1">Let's Connect &amp; Collaborate</h1>
           <p class="section-subtitle">
-            Reach out for student collaborations, web development questions, or networking.
+            Reach out for student projects, hackathons, or developer networking.
           </p>
         </div>
 
         <div class="contact-grid">
           <div class="contact-cards">
-            <div class="contact-card">
+            <div class="contact-card card">
               <div class="contact-card-info">
                 <div>
                   <h2>Email</h2>
-                  <a href="mailto:rishabh.yadav@example.com" class="contact-value">rishabh.yadav@example.com</a>
+                  <a href="mailto:rishabhyadav0227@gmail.com" class="contact-value">rishabhyadav0227@gmail.com</a>
                 </div>
               </div>
-              <button type="button" class="btn-copy" id="copyEmailBtn" data-copy="rishabh.yadav@example.com">
+              <button type="button" class="btn-copy" id="copyEmailBtn" data-copy="rishabhyadav0227@gmail.com">
                 Copy
               </button>
             </div>
 
-            <a href="https://github.com/Rishabhyadav2702" class="contact-card contact-card-link"
+            <a href="https://github.com/Rishabhyadav2702" class="contact-card contact-card-link card"
               target="_blank" rel="noopener noreferrer">
               <div class="contact-card-info">
                 <div>
                   <h2>GitHub</h2>
-                  <span class="contact-value">@Rishabhyadav2702</span>
+                  <span class="contact-value">github.com/Rishabhyadav2702</span>
                 </div>
               </div>
               <span class="card-arrow" aria-hidden="true">↗</span>
             </a>
           </div>
 
-          <form class="contact-form" id="contactForm" aria-labelledby="formHeading" novalidate>
-            <h2 id="formHeading" class="form-heading">Send a Message</h2>
+          <form class="contact-form card" id="contactForm" aria-labelledby="formHeading" novalidate>
+            <h2 id="formHeading" class="form-heading">Send a Quick Message</h2>
 
             <div class="field">
               <label for="contact-name">Full Name <span aria-hidden="true">*</span></label>
@@ -135,10 +164,10 @@
 
             <div class="field-checkbox">
               <input type="checkbox" id="contact-collab" name="collab">
-              <label for="contact-collab">I want to collaborate on a project</label>
+              <label for="contact-collab">Interested in collaborating on a project or hackathon</label>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-submit">Send Message</button>
+            <button type="submit" class="btn btn-primary btn-submit">Compose Email</button>
             <div id="formStatus" class="form-status" role="status" aria-live="polite" hidden></div>
           </form>
         </div>
@@ -153,9 +182,9 @@
           <span class="logo-mark" aria-hidden="true">R.</span>
           <span class="logo-text">Rishabh Yadav</span>
         </a>
-        <p class="footer-tagline">Made with <span aria-label="love">❤️</span> in Prayagraj, India</p>
+        <p class="footer-tagline">Crafted with care in Prayagraj, India</p>
       </div>
-      <p class="footer-copy">&copy; <span id="currentYear">2026</span> Rishabh Yadav. All rights reserved.</p>
+      <p class="footer-copy">&copy; <span id="currentYear">2026</span> Rishabh Yadav.</p>
     </div>
   </footer>
 </body>

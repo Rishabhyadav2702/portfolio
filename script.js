@@ -5,10 +5,68 @@
 (() => {
   "use strict";
 
-  // 1. Dynamic Footer Copyright Year
+  // 1. Dynamic Copyright Year
   const yearEl = document.querySelector("#currentYear");
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
+  }
+
+  // 1b. Color Scheme Toggle (System Default + Explicit Override)
+  const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+  const themeToggle = document.querySelector("#themeToggle");
+  const darkMedia = window.matchMedia("(prefers-color-scheme: dark)");
+
+  const getStoredScheme = () => {
+    try {
+      const value = localStorage.getItem("color-scheme");
+      return value === "light" || value === "dark" ? value : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const applyColorScheme = (scheme) => {
+    if (!colorSchemeMeta) return;
+    colorSchemeMeta.content = scheme ?? "light dark";
+  };
+
+  if (colorSchemeMeta && themeToggle) {
+    applyColorScheme(getStoredScheme());
+
+    themeToggle.addEventListener("click", () => {
+      const osScheme = darkMedia.matches ? "dark" : "light";
+      const currentRendered = getStoredScheme() ?? osScheme;
+      const target = currentRendered === "dark" ? "light" : "dark";
+
+      if (target === osScheme) {
+        try {
+          localStorage.removeItem("color-scheme");
+        } catch {
+          // Ignore storage errors
+        }
+        applyColorScheme(null);
+      } else {
+        try {
+          localStorage.setItem("color-scheme", target);
+        } catch {
+          // Still apply for current session if storage blocked
+        }
+        applyColorScheme(target);
+      }
+    });
+
+    window.addEventListener("storage", (event) => {
+      if (event.key === "color-scheme") {
+        applyColorScheme(getStoredScheme());
+      }
+    });
+
+    // Listen to OS preference changes without overwriting or removing an explicit user override
+    darkMedia.addEventListener("change", () => {
+      if (!getStoredScheme()) {
+        applyColorScheme(null);
+      }
+    });
   }
 
   // 2. Responsive Navbar + Popover State Synchronization
@@ -18,7 +76,6 @@
   const siteMenu = document.querySelector("#site-menu");
 
   if (header && headerInner && menuButton && siteMenu) {
-    // Load popover polyfill conditionally only if missing
     if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
       import("https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js").catch(() => {});
     }
@@ -29,8 +86,7 @@
       const currentWidth = header.clientWidth;
       const isCurrentlyWide = header.classList.contains("is-wide");
 
-      // Avoid layout thrashing when shrinking a collapsed navbar
-      if (!isCurrentlyWide && currentWidth <= lastWidth && lastWidth !== 0) {
+      if (!isCurrentlyWide && currentWidth < lastWidth && lastWidth !== 0) {
         return;
       }
       lastWidth = currentWidth;
@@ -51,7 +107,7 @@
           try {
             siteMenu.showPopover();
           } catch {
-            // Ignore if already open or polyfill pending
+            // Ignore if already open
           }
         }
       } else {
@@ -64,18 +120,16 @@
     };
 
     siteMenu.addEventListener("toggle", (event) => {
-      const isOpen = event.newState === "open";
-      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-expanded", String(event.newState === "open"));
     });
 
-    // Close popover menu when clicking a navigation link on mobile
     siteMenu.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         if (!header.classList.contains("is-wide") && typeof siteMenu.hidePopover === "function") {
           try {
             siteMenu.hidePopover();
           } catch {
-            // Ignore if already closed
+            // Ignore if closed
           }
         }
       });
@@ -90,9 +144,10 @@
     }
 
     syncNavigationLayout();
+    document.fonts?.ready?.then(() => syncNavigationLayout());
   }
 
-  // 3. Scrollspy Active Navigation Indicator (Native + IntersectionObserver Fallback)
+  // 3. Scrollspy Active Navigation Indicator
   const navLinks = [...document.querySelectorAll('#site-menu a[href^="#"]')];
   const sections = [...document.querySelectorAll("main section[id]")];
 
@@ -135,9 +190,9 @@
   }
 
   // 4. Scroll Reveal Fallback (when CSS view() timeline is unsupported)
-  const revealSections = [...document.querySelectorAll(".reveal")];
+  const revealElements = [...document.querySelectorAll(".reveal")];
   if (
-    revealSections.length &&
+    revealElements.length &&
     !CSS.supports("(animation-timeline: view()) and (animation-range: entry)") &&
     window.matchMedia("(prefers-reduced-motion: no-preference)").matches
   ) {
@@ -154,7 +209,7 @@
       { threshold: 0.12 }
     );
 
-    revealSections.forEach((el) => {
+    revealElements.forEach((el) => {
       el.classList.add("reveal-pending");
       revealObserver.observe(el);
     });
@@ -177,28 +232,38 @@
 
         projectCards.forEach((card) => {
           const categories = (card.dataset.category || "").split(/\s+/);
-          const show = selected === "all" || categories.includes(selected);
-          card.hidden = !show;
+          card.hidden = !(selected === "all" || categories.includes(selected));
         });
       });
     });
   }
 
-  // 6. Native <dialog> Project Preview Modal
+  // 6. Native <dialog> Project Overview Modal
   const projectDialog = document.querySelector("#projectDialog");
   const dialogTitle = document.querySelector("#dialogTitle");
-  const dialogStatus = document.querySelector("#dialogStatus");
+  const dialogTag = document.querySelector("#dialogTag");
   const dialogDesc = document.querySelector("#dialogDesc");
   const dialogStack = document.querySelector("#dialogStack");
+  const dialogRepoLink = document.querySelector("#dialogRepoLink");
   const dialogCloseBtn = document.querySelector("#dialogCloseBtn");
 
-  if (projectDialog && dialogTitle && dialogStatus && dialogDesc && dialogStack) {
+  if (projectDialog && dialogTitle && dialogTag && dialogDesc && dialogStack && dialogRepoLink) {
     document.querySelectorAll(".project-modal-trigger").forEach((trigger) => {
       trigger.addEventListener("click", () => {
         dialogTitle.textContent = trigger.dataset.projectTitle || "";
-        dialogStatus.textContent = trigger.dataset.projectStatus || "";
+        dialogTag.textContent = trigger.dataset.projectTag || "";
         dialogDesc.textContent = trigger.dataset.projectDesc || "";
-        dialogStack.textContent = `Stack: ${trigger.dataset.projectStack || ""}`;
+        dialogStack.textContent = `Tech Stack: ${trigger.dataset.projectStack || ""}`;
+
+        const repo = trigger.dataset.projectRepo;
+        if (repo) {
+          dialogRepoLink.href = repo;
+          dialogRepoLink.textContent = "View Repository";
+        } else {
+          dialogRepoLink.href = "https://github.com/Rishabhyadav2702";
+          dialogRepoLink.textContent = "GitHub Profile";
+        }
+
         projectDialog.showModal();
       });
     });
@@ -227,7 +292,7 @@
     });
   }
 
-  // 8. Accessible Contact Form Validation (:user-invalid + ARIA live sync + fallback)
+  // 8. Accessible Contact Form Validation + Mailto Draft
   const contactForm = document.querySelector("#contactForm");
   const formStatus = document.querySelector("#formStatus");
 
@@ -328,10 +393,29 @@
 
       const data = new FormData(contactForm);
       const name = String(data.get("name") || "").trim();
-      const collab = data.get("collab") ? " (Project collaboration inquiry)" : "";
+      const email = String(data.get("email") || "").trim();
+      const message = String(data.get("message") || "").trim();
+      const collab = data.get("collab") ? "Yes — project/hackathon collaboration" : "General inquiry";
 
-      formStatus.textContent = `Thanks, ${name}! Your message is validated and ready${collab}. Since this is a static portfolio, please reach out directly via the email card or GitHub while backend mail delivery is not configured.`;
+      const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nReply-to: ${email}\nType: ${collab}\n\n${message}`
+      );
+      const mailtoUrl = `mailto:rishabhyadav0227@gmail.com?subject=${subject}&body=${body}`;
+
+      formStatus.innerHTML = "";
+      const textNode = document.createTextNode(
+        `Thanks, ${name}! Your message is ready — `
+      );
+      const link = document.createElement("a");
+      link.href = mailtoUrl;
+      link.textContent = "open in your email app";
+      link.style.textDecoration = "underline";
+      link.style.fontWeight = "600";
+      const endNode = document.createTextNode(" or email rishabhyadav0227@gmail.com directly.");
+      formStatus.append(textNode, link, endNode);
       formStatus.hidden = false;
+
       contactForm.reset();
       controls.forEach((el) => {
         dirtyState.delete(el);

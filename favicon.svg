@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    rect { fill: #FAF8F5; stroke: #4A6B57; }
+    text { fill: #1C201E; }
+    tspan { fill: #4A6B57; }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #141715; stroke: #84AB93; }
+      text { fill: #ECEAE4; }
+      tspan { fill: #84AB93; }
+    }
+  </style>
+  <rect width="64" height="64" rx="16" stroke-width="3" />
+  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
+    font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="30">
+    R<tspan>.</tspan>
+  </text>
+</svg>
