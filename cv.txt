@@ -1,1 +1,77 @@
-This is my cv.
+# RISHABH YADAV
+
+**Computer Science Engineering Student | Aspiring Full-Stack Developer**
+
+Prayagraj, Uttar Pradesh, India
+Email: rishabhyadav0227\@gmail.com
+GitHub: [https://github.com/Rishabhyadav2702](https://github.com/Rishabhyadav2702) | LinkedIn: [Your LinkedIn Profile]
+
+---
+
+## PROFESSIONAL SUMMARY
+
+Motivated Computer Science Engineering student with a strong interest in web development, software engineering, and AI-powered applications. Hands-on experience building projects using React, JavaScript, Node.js, Express, and MongoDB. Interested in solving real-world problems through technology, continuously improving development skills, and collaborating in hackathons and team projects. Eager to learn, grow, and contribute to innovative development projects.
+
+## EDUCATION
+
+**B.Tech – Computer Science and Engineering**
+BBS College of Engineering and Technology, Prayagraj, Uttar Pradesh
+2025 – Present
+Currently pursuing undergraduate studies.
+
+## TECHNICAL SKILLS
+
+- **Programming Languages:** Python, JavaScript
+- **Frontend Development:** HTML5, CSS3, React.js, Responsive Web Design
+- **Backend Development:** Node.js, Express.js, REST API fundamentals
+- **Database:** MongoDB, Mongoose
+- **Tools & Platforms:** Git, GitHub, VS Code, Netlify, Vite
+- **Core Concepts:** Data Structures, DBMS fundamentals, OOP fundamentals
+
+## PROJECTS
+
+### 1. Topper.ai – AI-Powered Personalized Learning Platform
+
+- Developing a personalized learning platform designed to help students improve their academic performance.
+- Planned features include personalized study plans, diagnostic quizzes, progress tracking, strengths and weaknesses analysis, and an AI mentor.
+- Building the frontend using React and Vite.
+- Developing the backend using Node.js, Express.js, and MongoDB.
+
+**Tech Stack:** React, Vite, Node.js, Express.js, MongoDB, Mongoose
+
+### 2. CareAccess AI – AI-Powered Healthcare Assistance
+
+- Working on an AI-based healthcare project focused on improving healthcare accessibility.
+- Developing a modern web interface with a user authentication system.
+- Exploring integration of AI features with frontend and backend services.
+
+**Tech Stack:** React.js, JavaScript, Node.js, MongoDB
+
+### 3. FilmoraX – Movie Explorer Web Application
+
+- Built a movie discovery application using React.
+- Integrated movie data using the TMDB API.
+- Implemented movie search, movie details, and favorites functionality.
+- Deployed the project on Netlify.
+
+**Live Demo:** [https://filmorax-movie.netlify.app/](https://filmorax-movie.netlify.app/)
+**GitHub:** [https://github.com/Rishabhyadav2702/movie-search-app](https://github.com/Rishabhyadav2702/movie-search-app)
+
+## HACKATHONS & ACTIVITIES
+
+- Participated in developer-focused hackathons and collaborative coding activities.
+- Registered for MLH Hacktoberfest Hack Day Prayagraj in collaboration with GDG.
+- Interested in open-source development, developer communities, workshops, and technology events.
+
+## SOFT SKILLS
+
+- Problem-solving and logical thinking
+- Continuous learning
+- Team collaboration
+- Adaptability
+- Creativity
+- Time management
+
+## INTERESTS
+
+Full-Stack Web Development • Artificial Intelligence • Open Source • Hackathons • Cricket
